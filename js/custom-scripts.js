@@ -54,6 +54,18 @@ jQuery(function($) {
         });
     };
 
+    // Contact details by department: a link such as "/#contact-legal" (used by
+    // the department pages) opens that department's tab and scrolls to it.
+    var contactHash = window.location.hash;
+    var $contactTab = /^#contact-[\w-]+$/.test(contactHash) ?
+        $('.contact-tabs a[href="' + contactHash + '"]') : $();
+    if ($contactTab.length) {
+        $contactTab.tab('show');
+        $(window).on('load', function() {
+            $('html, body').scrollTop($('#contact-us').offset().top - 5);
+        });
+    }
+
     $('#tohash').on('click', function() {
         $('html, body').animate({
             scrollTop: $(this.hash).offset().top - 5

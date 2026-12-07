@@ -157,6 +157,34 @@
 .sector-card .card-link i { margin-left: 4px; transition: transform .2s ease; }
 .sector-card:hover .card-link i { transform: translateX(4px); }
 
+/* ---------- Group home: team cards (equal height in each row) ---------- */
+.team-wrapper { display: flex; flex-direction: column; width: 100%; }
+.team-wrapper .description { flex: 1 0 auto; }
+
+/* ---------- Group home: contact details by department ---------- */
+.contact-tabs-hint { margin: -4px 0 14px; color: var(--muted); }
+.contact-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.contact-tabs:before, .contact-tabs:after { content: none; }
+.contact-tabs > li > a {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  background: #fff;
+  border: 1px solid var(--line);
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.contact-tabs > li > a:hover, .contact-tabs > li > a:focus { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.contact-tabs > li.active > a,
+.contact-tabs > li.active > a:hover,
+.contact-tabs > li.active > a:focus { color: #fff; background: var(--accent); border-color: var(--accent); }
+.contact-tabs > li > a i { margin-right: 4px; }
+.contact-panes { padding: 0; border: 0; }
+.contact-panes .tab-pane { padding: 18px 22px 2px; background: var(--accent-soft); border-left: 4px solid var(--accent); }
+.contact-panes address strong { color: var(--accent); }
+.contact-panes .sector-legal { border-left-color: var(--legal-gold); }
+@media (max-width: 767px) { .contact-panes { margin-bottom: 30px; } }
+
 /* ---------- Department page: hero ---------- */
 .sector-hero {
   position: relative;
